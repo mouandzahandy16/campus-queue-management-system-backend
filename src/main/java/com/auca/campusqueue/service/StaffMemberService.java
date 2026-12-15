@@ -49,8 +49,12 @@ public class StaffMemberService {
         staff.setFirstName(updatedStaff.getFirstName());
         staff.setLastName(updatedStaff.getLastName());
         staff.setEmail(updatedStaff.getEmail());
-        staff.setCounter(updatedStaff.getCounter());
-        staff.setCampusServices(updatedStaff.getCampusServices());
+        if (updatedStaff.getCounter() != null) {
+            staff.setCounter(updatedStaff.getCounter());
+        }
+        if (updatedStaff.getCampusServices() != null && !updatedStaff.getCampusServices().isEmpty()) {
+            staff.setCampusServices(updatedStaff.getCampusServices());
+        }
         staffMemberRepository.save(staff);
         return "Staff member updated successfully";
     }
